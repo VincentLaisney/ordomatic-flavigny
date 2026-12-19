@@ -9,7 +9,7 @@ def dict_solign_create(current_year, even_year, dict_tempo):
     saint_eloi = dict_solign[saint_eloi_date] = {}
     saint_eloi["force"] = 70
     saint_eloi["header"] = "\\textbf{\\textsc{S. Eligii, episcopi}} - \\textbf{festum} - \\textit{Alb.}"
-    saint_eloi["body"] = "\n\\item In Officio: oratio in supplemento.\n\\item Ad Vigilias: omnia de communi confessoris pontificis, præter lectio II Nocturni in supplemento.\n\\item In MC: commune pastorum (MR 938); lectiones propriæ: 1~Cor \\textbf{3}, 9b-11, 16-17 / Mt \\textbf{9}, 35-38; præfatio de sanctis pastoribus."
+    saint_eloi["body"] = "\n\\item In Officio: omnia de communi confessoris pontificis, præter sequentia:\n\\item Oratio in supplemento.\n\\item Ad Vigilias: lectio II Nocturni in supplemento.\n\\item In MC: commune pastorum (MR 938); lectiones propriæ: 1~Cor \\textbf{3}, 9b-11, 16-17 / Mt \\textbf{9}, 35-38; præfatio de sanctis pastoribus."
 
     saint_theau_date = datetime.date(current_year, 1, 7)
     saint_theau = dict_solign[saint_theau_date] = {}
@@ -39,8 +39,7 @@ def dict_solign_create(current_year, even_year, dict_tempo):
     dedicace_cathedrale_limoges = dict_solign[dedicace_cathedrale_limoges_date] = {}
     dedicace_cathedrale_limoges["force"] = 70
     dedicace_cathedrale_limoges["header"] = "\\textbf{\\textsc{In Dedicatione Ecclesiæ Cathedralis Lemovicensis}} - \\textbf{festum} - \\textit{Alb.}"
-    dedicace_cathedrale_limoges["body"] = "\n\\item Omnia de Communi dedicationis ecclesiæ.\n\\item Ad Vigilias: lectiones III nocturni."
-    dedicace_cathedrale_limoges["body"] += "\n\\item \\textit{In ML: dicitur \\emph{Credo}; præfatio in dedicatione ecclesiæ.}\n\\item In MC: Missa de Communi dedicationis ecclesiæ (MR 895); lectiones propriæ: Ap \\textbf{21}, 1-5a / Io \\textbf{2}, 13-22; præfatio de dedicatione ecclesiæ II." 
+    dedicace_cathedrale_limoges["body"] = "\n\\item Omnia de Communi dedicationis ecclesiæ.\n\\item \\textit{In ML: dicitur \\emph{Credo}; præfatio in dedicatione ecclesiæ.}\n\\item In MC: Missa de Communi dedicationis ecclesiæ (MR 895); lectiones propriæ: Ap \\textbf{21}, 1-5a / Io \\textbf{2}, 13-22; præfatio de dedicatione ecclesiæ II." 
 
     saint_remacle_date = datetime.date(current_year, 9, 4)
     saint_remacle = dict_solign[saint_remacle_date] = {}

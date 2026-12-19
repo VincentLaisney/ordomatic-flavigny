@@ -87,9 +87,10 @@ def dict_sancto_create(current_year, even_year, year_letter, dict_tempo, paques,
     saint_andre["force"] = 70
     saint_andre["anniv"] = "Cras incipiunt preces novendiales ante sollemnitatem Immaculatæ Conceptionis Beatæ Mariæ Virginis."
     saint_andre["header"] = " - \\textbf{\\textsc{S. Andreæ, apostoli}} - \\textbf{festum} - \\textit{Rub.}"
+    # Utiliser l'année civile et non l'année liturgique car il peut y avoir 2 saint André dans une même année liturgique.
     year = saint_andre_date.year
     even = year % 2 == 0
-    vigiles_lectiones = "\n\\item Ad Vigilias sumuntur lectiones III Nocturni." if even else ""
+    vigiles_lectiones = "\n\\item Ad Vigilias sumuntur lectiones III Nocturni."
     var_benedictus = "\n\\item Ad Benedictus: ø \\textit{Unus ex duobus} (AM 754)." if even else ""
     saint_andre["body"] = vigiles_lectiones + var_benedictus + \
         "\\item In MC: lectiones propriæ: Rom \\textbf{10}, 9-18 / Mt \\textbf{4}, 18-22; præfatio II de Apostolis."
@@ -299,7 +300,7 @@ def dict_sancto_create(current_year, even_year, year_letter, dict_tempo, paques,
         "header"] = " - \\textsc{Ss. Mauri et Placidi}, discipulorum SPN Benedicti - \\textbf{memoria maior} - \\textit{Alb.} (olim die 5 octobris)."
     ant_bened = "\\item Ad Benedictus: ø \\textit{O beatum virum} (AM 777)." if even_year else "\\item Ad Benedictus: ø \\textit{Cum Placidus} (AM 965)."
     var_vesperas = ", Vesperas" if ss_maur_placide_date.weekday() != 5 else ""
-    ss_maur_placide["body"] = "\n\\item In Officio: oratio in supplemento 70 vel in variationibus 28.\n\\item Ad Vigilias: hymnus proprius in supplemento 66; lectio de memoria in supplemento 67.\n\\item Ad Laudes" + var_vesperas + " et Horas minores: Officium dicitur ut in AM 778." + ant_bened + \
+    ss_maur_placide["body"] = "\n\\item In Officio: oratio in supplemento 70 vel in variationibus 28.\n\\item Ad Vigilias: hymnus proprius in supplemento 66; lectio de memoria in supplemento 67.\n\\item Ad Laudes" + var_vesperas + " et Horas minores: Officium dicitur ut in AM 778 præter ø ad Benedictus et Magnificat." + ant_bened + \
         "\\item \\textit{In ML: Missa plurium confessorum non pontificum in PAL cum Evangelio S. Mauri (die 15 ianuarii in supplemento OSB).}\n\\item In MC: collecta in MP; Commune sanctorum et sanctarum (MR 962); lectiones propriæ: Sir \\textbf{51}, 12-19a.20.27 / Mt \\textbf{14}, 22-33; præfatio de sanctis virginibus et religiosis."
     ss_maur_placide["II_vesp"] = "\n\\item Ad Magnificat: ø \\textit{Hodie} (AM 782)."
 
@@ -467,9 +468,7 @@ def dict_sancto_create(current_year, even_year, year_letter, dict_tempo, paques,
     if is_careme(sainte_agathe_date):
         sainte_agathe["force"] = 10
         sainte_agathe[
-            "body"] = "\n\\item Ad Laudes: pro commemoratione S. Agathæ ø \\textit{Paganorum} et ß \\textit{Diffusa est} (AM 809).\n\\item In MC: collecta de sancta.\n\\item Ad Vesperas: pro commemoratione S. Agathæ ø \\textit{Stans beata} (AM 806)."
-        sainte_agathe[
-            "body"] += "\n\\item \\textit{In ML: fit commemoratio de sancta.}"
+            "body"] = "\n\\item Ad Laudes: pro commemoratione S. Agathæ ø \\textit{Paganorum} et ß \\textit{Diffusa est} (AM 809).\n\\item \\textit{In ML: fit commemoratio de sancta.}\n\\item In MC: collecta de sancta.\n\\item Ad Vesperas: pro commemoratione S. Agathæ ø \\textit{Stans beata} (AM 806)."
     else:
         sainte_agathe["force"] = 40
         sainte_agathe["header"] = " - \\textsc{S. Agathæ}, virginis et martyris - \\textbf{memoria maior} - \\textit{Rub.}"
@@ -482,9 +481,7 @@ def dict_sancto_create(current_year, even_year, year_letter, dict_tempo, paques,
     if is_careme(saint_paul_miki_date):
         saint_paul_miki["force"] = 10
         saint_paul_miki[
-            "body"] = "\n\\item Ad Laudes: pro commemoratione S. Pauli Miki et sociorum ø \\textit{Beati eritis} (AM 1121); ß \\textit{Exsultabunt} (AM 738); oratio in supplemento 96.\n\\item In MC: collecta de sanctis."
-        saint_paul_miki[
-            "body"] += "\n\\item \\textit{In ML: fit commemoratio de sanctis (ex communi plurium martyrum).}"  
+            "body"] = "\n\\item Ad Laudes: pro commemoratione S. Pauli Miki et sociorum ø \\textit{Beati eritis} (AM 1121); ß \\textit{Exsultabunt} (AM 738); oratio in supplemento 96.\n\\item \\textit{In ML: fit commemoratio de sanctis (ex communi plurium martyrum).}\n\\item In MC: collecta de sanctis."
     else:
         saint_paul_miki["force"] = 40
         saint_paul_miki["header"] = " - \\textsc{Ss. Pauli Miki et sociorum}, martyrum - \\textbf{memoria maior} - \\textit{Rub.}"
@@ -510,15 +507,19 @@ def dict_sancto_create(current_year, even_year, year_letter, dict_tempo, paques,
     sainte_scholastique["body"] = "\n\\item Ad Vigilias: Officium schema I.\n\\item \\textit{In ML: Missa propria in supplemento OSB; sequentia; non dicitur \\emph{Credo}.}\n\\item In MC: omnia in MP; lectiones propriæ: Cant \\textbf{8}, 6-7 / Lc \\textbf{10}, 38-42; præfatio de sanctis virginibus et religiosis."
     sainte_scholastique[
         "II_vesp"] = "\n\\item Ad Magnificat: ø \\textit{Exsultet} (AM 814)." if not even_year else ""
+    # Si 1er vendredi du mois, reporter le jeûne au lendemain:
+    if is_careme and sainte_scholastique_date.weekday() == 4:
+        dict_tempo[sainte_scholastique_date]["symbols"] = dict_tempo[sainte_scholastique_date]["symbols"].replace(
+            " µ", " ł")
+        dict_tempo[sainte_scholastique_date + datetime.timedelta(
+            days=1)]["symbols"] = " µ" + dict_tempo[sainte_scholastique_date + datetime.timedelta(days=1)]["symbols"]
 
     nd_lourdes_date = datetime.date(current_year, 2, 11)
     nd_lourdes = dict_sancto[nd_lourdes_date] = {}
     if is_careme(nd_lourdes_date):
         nd_lourdes["force"] = 10
         nd_lourdes[
-            "body"] = "\n\\item Ad Laudes: pro commemoratione Beatæ Mariæ Virginis de Lourdes ø \\textit{Præclara} cum suo ß in variationibus 39; oratio in variationibus 38.\n\\item In MC: collecta in MP."
-        nd_lourdes[
-            "body"] += "\n\\item \\textit{In ML: fit commemoratio de B.M.V.}"
+            "body"] = "\n\\item Ad Laudes: pro commemoratione Beatæ Mariæ Virginis de Lourdes ø \\textit{Præclara} cum suo ß in variationibus 39; oratio in variationibus 38.\n\\item \\textit{In ML: fit commemoratio de B.M.V.}\n\\item In MC: collecta in MP."
     else:
         nd_lourdes["force"] = 40
         nd_lourdes["header"] = " - \\textsc{Beatæ Mariæ Virginis de Lourdes} - \\textbf{\\textit{memoria maior}} - \\textit{Alb.}"
@@ -531,9 +532,7 @@ def dict_sancto_create(current_year, even_year, year_letter, dict_tempo, paques,
     if is_careme(saint_benoit_aniane_date):
         saint_benoit_aniane["force"] = 10
         saint_benoit_aniane[
-            "body"] = "\n\\item Ad Laudes: pro commemoratione S. Benedicti Anianensis ø \\textit{Serve bone} et ß \\textit{Iustum deduxit} (AM 673); oratio in supplemento 99.\n\\item In MC: collecta in MP."
-        saint_benoit_aniane[
-            "body"] += "\n\\item \\textit{In ML: fit commemoratio de sancto.}"
+            "body"] = "\n\\item Ad Laudes: pro commemoratione S. Benedicti Anianensis ø \\textit{Serve bone} et ß \\textit{Iustum deduxit} (AM 673); oratio in supplemento 99.\n\\item \\textit{In ML: fit commemoratio de sancto.}\n\\item In MC: collecta in MP."
     else:
         saint_benoit_aniane["force"] = 40
         saint_benoit_aniane["header"] = " - \\textsc{S. Benedicti Anianensis}, abbatis - \\textbf{\\textit{memoria maior}} - \\textit{Alb.}"
@@ -548,6 +547,11 @@ def dict_sancto_create(current_year, even_year, year_letter, dict_tempo, paques,
     var_vesperas = ", Vesperas" if saints_cyrille_methode_date.weekday() != 5 else ""
     saints_cyrille_methode[
         "body"] = "\n\\item Ad Vigilias: de Communi confessoris pontificis, præter lectiones et orationem in supplemento 99.\n\\item Ad Laudes" + var_vesperas + " et Horas minores: ut in variationibus 25 et sequentibus.\n\\item \\textit{In ML: præfatio de sanctis.}\n\\item In MC: lectiones propriæ: Act \\textbf{13}, 46-49 / Lc \\textbf{10}, 1-9; præfatio de sanctis pastoribus."
+    if is_careme and saints_cyrille_methode_date.weekday() == 4:
+        dict_tempo[saints_cyrille_methode_date]["symbols"] = dict_tempo[saints_cyrille_methode_date]["symbols"].replace(
+            " µ", " ł")
+        dict_tempo[saints_cyrille_methode_date + datetime.timedelta(
+            days=1)]["symbols"] = " µ" + dict_tempo[saints_cyrille_methode_date + datetime.timedelta(days=1)]["symbols"]
 
     sept_saints_fondateurs_date = datetime.date(current_year, 2, 17)
     sept_saints_fondateurs = dict_sancto[sept_saints_fondateurs_date] = {}
@@ -565,9 +569,7 @@ def dict_sancto_create(current_year, even_year, year_letter, dict_tempo, paques,
     if is_careme(sainte_bernadette_date):
         sainte_bernadette["force"] = 10
         sainte_bernadette[
-            "body"] = "\n\\item Ad Laudes: pro commemoratione S. Mariæ Bernardæ Soubirous ø \\textit{Candor} cum suo ß in variationibus 39; oratio in variationibus 40.\n\\item In MC: collecta in MP."
-        sainte_bernadette[
-            "body"] += "\n\\item \\textit{In ML: fit commemoratio de sancta.}"
+            "body"] = "\n\\item Ad Laudes: pro commemoratione S. Mariæ Bernardæ Soubirous ø \\textit{Candor} cum suo ß in variationibus 39; oratio in variationibus 40.\n\\item \\textit{In ML: fit commemoratio de sancta.}\n\\item In MC: collecta in MP."
     else:
         sainte_bernadette["force"] = 20
         sainte_bernadette[
@@ -580,8 +582,7 @@ def dict_sancto_create(current_year, even_year, year_letter, dict_tempo, paques,
     if is_careme(saint_pierre_damien_date):
         saint_pierre_damien["force"] = 10
         saint_pierre_damien[
-            "body"] = "\n\\item Ad Laudes: pro commemoratione S. Petri Damiani ø \\textit{Euge} et ß \\textit{Iustum deduxit} (AM 661); oratio: olim die 23 huius.\n\\item In MC: collecta de sancto."
-        saint_pierre_damien["body"] += "\n \\textit{In ML: fit commemoratio de sancto (olim die 23 huius).}"
+            "body"] = "\n\\item Ad Laudes: pro commemoratione S. Petri Damiani ø \\textit{Euge} et ß \\textit{Iustum deduxit} (AM 661); oratio: olim die 23 huius.\n\\item \\textit{In ML: fit commemoratio de sancto (olim die 23 huius).}\n\\item In MC: collecta de sancto."
     else:
         saint_pierre_damien["force"] = 40
         saint_pierre_damien[
@@ -599,6 +600,11 @@ def dict_sancto_create(current_year, even_year, year_letter, dict_tempo, paques,
         "body"] = "\n\\item Ad Vigilias: in supplemento 105; invitatorium proprium.\n\\item In MC: lectiones propriæ: 1 Petr \\textbf{5}, 1-4 / Mt \\textbf{16}, 13-19; præfatio I de Apostolis."
     chaire_saint_pierre[
         "II_vesp"] = "\n\\item Ad Magnificat: ø \\textit{Tu es pastor} (AM 823)."
+    if is_careme and chaire_saint_pierre_date.weekday() == 4:
+        dict_tempo[chaire_saint_pierre_date]["symbols"] = dict_tempo[chaire_saint_pierre_date]["symbols"].replace(
+            " µ", " ł")
+        dict_tempo[chaire_saint_pierre_date + datetime.timedelta(
+            days=1)]["symbols"] = " µ" + dict_tempo[chaire_saint_pierre_date + datetime.timedelta(days=1)]["symbols"]
 
     saint_polycarpe_date = datetime.date(current_year, 2, 23)
     saint_polycarpe = dict_sancto[saint_polycarpe_date] = {}
@@ -606,8 +612,7 @@ def dict_sancto_create(current_year, even_year, year_letter, dict_tempo, paques,
         saint_polycarpe["force"] = 10
         saint_polycarpe[
             "body"] = "\n\\item Ad Laudes: pro commemoratione S. Polycarpi ø \\textit{Qui odit} et" \
-            " ß \\textit{Iustus ut palma} (AM 642); oratio : olim die 26 ianuarii vel in supplemento 110.\n\\item In MC: collecta de sancto."
-        saint_polycarpe["body"] += "\n\\item \\textit{In ML: fit commemoratio de sancto (olim die 26 ianuarii).}"
+            " ß \\textit{Iustus ut palma} (AM 642); oratio : olim die 26 ianuarii vel in supplemento 110.\n\\item \\textit{In ML: fit commemoratio de sancto (olim die 26 ianuarii).}\n\\item In MC: collecta de sancto."
     else:
         saint_polycarpe["force"] = 40
         saint_polycarpe[
@@ -628,9 +633,7 @@ def dict_sancto_create(current_year, even_year, year_letter, dict_tempo, paques,
     if is_careme(saintes_perpetue_felicitee_date):
         saintes_perpetue_felicitee["force"] = 10
         saintes_perpetue_felicitee[
-            "body"] = "\n\\item Ad Laudes: pro commemoratione Ss. Perpetuæ et Felicitatis, ø \\textit{Istarum} et ß \\textit{Gloria et honore} (AM 748); oratio vide ad diem 6 martii.\n\\item In MC: collecta de sanctis."
-        saintes_perpetue_felicitee[
-            "body"] += "\n \\textit{In ML: fit commemoratio de sanctis (olim pridie huius).}"
+            "body"] = "\n\\item Ad Laudes: pro commemoratione Ss. Perpetuæ et Felicitatis, ø \\textit{Istarum} et ß \\textit{Gloria et honore} (AM 748); oratio vide ad diem 6 martii.\n\\item\\textit{In ML: fit commemoratio de sanctis (olim pridie huius).}\n\\item In MC: collecta de sanctis."
     else:
         saintes_perpetue_felicitee["force"] = 40
         saintes_perpetue_felicitee[
@@ -652,9 +655,7 @@ def dict_sancto_create(current_year, even_year, year_letter, dict_tempo, paques,
     if is_careme(sainte_francoise_romaine_date):
         sainte_francoise_romaine["force"] = 10
         sainte_francoise_romaine[
-            "body"] = "\n\\item Ad Laudes: pro commemoratione S. Franciscæ Romanæ, ø \\textit{Simile est} (AM 746); ß \\textit{Diffusa} (AM 747).\n\\item In MC: collecta de sancta."
-        sainte_francoise_romaine[
-            "body"] += "\n\\item \\textit{In ML: fit commemoratio de sancta.}"
+            "body"] = "\n\\item Ad Laudes: pro commemoratione S. Franciscæ Romanæ, ø \\textit{Simile est} (AM 746); ß \\textit{Diffusa} (AM 747).\n\\item \\textit{In ML: fit commemoratio de sancta.}\n\\item In MC: collecta de sancta."
     else:
         sainte_francoise_romaine["force"] = 40
         sainte_francoise_romaine["header"] = " - \\textsc{S. Franciscæ Romanæ}, religiosæ - \\textbf{memoria maior} - \\textit{Alb.}"
@@ -753,9 +754,7 @@ def dict_sancto_create(current_year, even_year, year_letter, dict_tempo, paques,
     if is_careme(saint_jb_de_la_salle_date):
         saint_jb_de_la_salle["force"] = 10
         saint_jb_de_la_salle[
-            "body"] = "\n\\item Ad Laudes: pro commemoratione S. Ioannis Baptistæ de la Salle, ø \\textit{Amen dico vobis} (AM 974); ß \\textit{Iustum deduxit} (AM 743); oratio in supplemento 115.\n\\item In MC: collecta de sancto."
-        saint_jb_de_la_salle[
-            "body"] += "\n \\textit{In ML: fit commemoratio de sancto (olim die 15 maii).}" # date monastique mais pas romaine. comment indiquer?
+            "body"] = "\n\\item Ad Laudes: pro commemoratione S. Ioannis Baptistæ de la Salle, ø \\textit{Amen dico vobis} (AM 974); ß \\textit{Iustum deduxit} (AM 743); oratio in supplemento 115.\n \\textit{In ML: fit commemoratio de sancto (olim die 15 maii).}\n\\item In MC: collecta de sancto." # date monastique mais pas romaine. comment indiquer?
     else:
         saint_jb_de_la_salle["force"] = 40
         saint_jb_de_la_salle[
@@ -859,6 +858,12 @@ def dict_sancto_create(current_year, even_year, year_letter, dict_tempo, paques,
         "body"] = vigiles_lectiones + "\n\\item In MC: lectiones propriæ: 1 Cor \\textbf{15}, 1-8 / Io \\textbf{14}, 6-14; præfatio I de Apostolis."
     sts_philippe_jacques[
         "II_vesp"] = "\n\\item Ad Magnificat: ø \\textit{Non turbetur} (AM 892)." if not even_year else ""
+    # Si 1er vendredi du mois, reporter le jeûne au lendemain:
+    if sts_philippe_jacques_date.weekday() == 4:
+        dict_tempo[sts_philippe_jacques_date]["symbols"] = dict_tempo[sts_philippe_jacques_date]["symbols"].replace(
+            " µ", " ł")
+        dict_tempo[sts_philippe_jacques_date + datetime.timedelta(
+            days=1)]["symbols"] = " µ" + dict_tempo[sts_philippe_jacques_date + datetime.timedelta(days=1)]["symbols"]
 
     abbes_cluny_date = datetime.date(current_year, 5, 11)
     abbes_cluny = dict_sancto[abbes_cluny_date] = {}
@@ -1585,7 +1590,7 @@ def dict_sancto_create(current_year, even_year, year_letter, dict_tempo, paques,
     saints_marthe_marie_lazare["header"] = " - \\textsc{Ss. Marthæ, Mariæ et Lazari}, hospitum Domini - \\textbf{memoria maior} - \\textit{Alb.}"
     evg_mc = " Io \\textbf{11}, 19-27" if even_year else " Lc \\textbf{10}, 38-42"
     saints_marthe_marie_lazare[
-        "body"] = "\n\\item In Officio: oratio in supplemento 148.\n\\item Ad Vigilias: in supplemento 146; invitatorium \\textit{Mirabilem} in supplemento 59 vel in variationibus 35.\n\\item Ad Laudes: a capitulo ut in variationibus 26 (die 5 octobris); ad Benedictus: ø \\textit{Maria ergo} (AM 977).\n\\item Ad Horas: antiphonæ, capitula et ß ut in variationibus 25.\n\\item \\textit{In ML: S. Marthæ, virginis.}\n\\item In MC: omnia in MP; lectiones propriæ: 1 Io \\textbf{4}, 7-16 /" + evg_mc + "; præfatio II de sanctis."
+        "body"] = "\n\\item In Officio: oratio in supplemento 148.\n\\item Ad Vigilias: in supplemento 146; invitatorium \\textit{Mirabilem} in supplemento 59 vel in variationibus 35.\n\\item Ad Laudes: a capitulo ut in variationibus 26 (die 5 octobris), præter ad Benedictus: ø \\textit{Maria ergo} (AM 977).\n\\item Ad Horas: antiphonæ, capitula et ß ut in variationibus 25.\n\\item \\textit{In ML: S. Marthæ, virginis.}\n\\item In MC: omnia in MP; lectiones propriæ: 1 Io \\textbf{4}, 7-16 /" + evg_mc + "; præfatio II de sanctis."
     saints_marthe_marie_lazare[
         "II_vesp"] = "\n\\item Ad Vesperas: a capitulo ut in variationibus 29, præter ad Magnificat: ø \\textit{Domine si} (AM 380)."
 
@@ -1672,7 +1677,7 @@ def dict_sancto_create(current_year, even_year, year_letter, dict_tempo, paques,
     else:
         lectures_mc = "Dan \\textbf{7}, 9-10.13-14" + \
             " / " + evang_mc[year_letter]
-    transfiguration["body"] = "\n\\item Ad Horas et Completorium, tonus proprius pro hymnis.\n\\item In MC: lectiones propriæ: " + \
+    transfiguration["body"] = "\n\\item Ad Horas et Completorium: tonus proprius pro hymnis.\n\\item In MC: lectiones propriæ: " + \
         lectures_mc + "; præfatio propria."
     if even_year:
         vesp_festi = "\n\\item Vesperæ festi." if transfiguration_date.weekday() == 5 else ""
@@ -1680,6 +1685,12 @@ def dict_sancto_create(current_year, even_year, year_letter, dict_tempo, paques,
         vesp_festi = ("\n\\item Vesperæ festi; ad Magnificat: ø \\textit{Christus Iesus} (AM 997)." if transfiguration_date.weekday(
         ) == 5 else "\n\\item Ad Magnificat: ø \\textit{Christus Iesus} (AM 997).") if transfiguration_date.weekday() != 6 else ""
     transfiguration["II_vesp"] = vesp_festi
+    # Si 1er vendredi du mois, reporter le jeûne au lendemain:
+    if transfiguration_date.weekday() == 4:
+        dict_tempo[transfiguration_date]["symbols"] = dict_tempo[transfiguration_date]["symbols"].replace(
+            " µ", " ł")
+        dict_tempo[transfiguration_date + datetime.timedelta(
+            days=1)]["symbols"] = " µ" + dict_tempo[transfiguration_date + datetime.timedelta(days=1)]["symbols"]
 
     saint_dominique_date = datetime.date(current_year, 8, 8)
     saint_dominique = dict_sancto[saint_dominique_date] = {}
@@ -1841,6 +1852,11 @@ def dict_sancto_create(current_year, even_year, year_letter, dict_tempo, paques,
     var_vesperas = ", Vesperas" if saint_gregoire_date.weekday() != 5 else ""
     saint_gregoire[
         "body"] = "\n\\item Ad Vigilias: omnia in supplemento 160.\n\\item Ad Laudes" + var_vesperas + " et Horas minores: antiphonæ propriæ.\n\\item In MC: lectiones propriæ: 2 Cor \\textbf{4}, 1-2.5-7 / Lc \\textbf{22}, 24-30; præfatio de sanctis pastoribus."
+    if saint_gregoire_date.weekday() == 4:
+        dict_tempo[saint_gregoire_date]["symbols"] = dict_tempo[saint_gregoire_date]["symbols"].replace(
+            " µ", " ł")
+        dict_tempo[saint_gregoire_date + datetime.timedelta(
+            days=1)]["symbols"] = " µ" + dict_tempo[saint_gregoire_date + datetime.timedelta(days=1)]["symbols"]
 
     nativite_bmv_date = datetime.date(current_year, 9, 8)
     nativite_bmv = dict_sancto[nativite_bmv_date] = {}
@@ -2155,7 +2171,7 @@ def dict_sancto_create(current_year, even_year, year_letter, dict_tempo, paques,
     saint_jean_paul_II["force"] = 20
     saint_jean_paul_II[
         "header"] = " - S. Ioannis Pauli II, papæ - \\textit{memoria minor} - \\textit{Vir.}"
-    saint_jean_paul_II["body"] = "\n\\item Ad Benedictus: ø \\textit{Dum esset} (AM 663); oratio in supplemento 181*.\n\\item \\textit{In ML: Missa \\emph{Si diligis me} de Communi Summorum Pontificum, præter orationem.}\n\\item In MC \\textit{(Alb.)}: collecta propria; Commune pastorum (MR 927)."
+    saint_jean_paul_II["body"] = "\n\\item Ad Benedictus: ø \\textit{Dum esset} (AM 663); oratio in supplemento 181*.\n\\item \\textit{In ML (Alb.): Missa \\emph{Si diligis me} de Communi Summorum Pontificum, præter orationem.}\n\\item In MC \\textit{(Alb.)}: collecta propria; Commune pastorum (MR 927)."
 
     nd_sainte_esperance_date = datetime.date(current_year, 10, 23)
     nd_sainte_esperance = dict_sancto[nd_sainte_esperance_date] = {}
@@ -2244,7 +2260,7 @@ def dict_sancto_create(current_year, even_year, year_letter, dict_tempo, paques,
         rajout_dim_mc = ""
         credo_mc = ""
         nocturnes = "\n\\item ß \\textit{Gloria Patri} dicitur in fine omnium psalmorum et canticorum. In responsoriis omittitur ß \\textit{Requiem æternam}.\n\\item Ad Vigilias: absolute incipitur ab invitatorio (psalmus 94); " + \
-            ("psalmi et lectiones sumuntur e I et II Nocturnis." if even_year else "psalmi sumuntur e I et III Nocturnis; lectiones sumuntur e I et II Nocturnis. Post II Nocturnum dicitur responsorium")
+            ("psalmi et lectiones sumuntur e I et II Nocturnis." if even_year else "psalmi sumuntur e I et III Nocturnis; lectiones sumuntur e I et II Nocturnis. Post II Nocturnum dicitur responsorium.")
         complies = "\\item Completorium pro defunctis: incipitur a \\textit{Confiteor}, post examen conscientiæ; aspersio de more."
     lectures_abc = {}
     lectures_abc["A"] = "Is \\textbf{25}, 6a.7-9 / 1 Cor \\textbf{15}, 51-57; sequentia \\textit{Dies iræ} (Besnier 53) / Io \\textbf{6}, 51-58;"
@@ -2443,9 +2459,10 @@ def dict_sancto_create(current_year, even_year, year_letter, dict_tempo, paques,
     saint_andre["force"] = 70
     saint_andre["anniv"] = "Cras incipiunt preces novendiales ante sollemnitatem Immaculatæ Conceptionis Beatæ Mariæ Virginis."
     saint_andre["header"] = " - \\textbf{\\textsc{S. Andreæ, apostoli}} - \\textbf{festum} - \\textit{Rub.}"
+    # Voir commentaire à la première st. André au début du calendrier liturgique
     year = saint_andre_date.year
     even = year % 2 == 0
-    vigiles_lectiones = "\n\\item Ad Vigilias sumuntur lectiones III Nocturni." if even else ""
+    vigiles_lectiones = "\n\\item Ad Vigilias sumuntur lectiones III Nocturni."
     var_benedictus = "\n\\item Ad Benedictus: ø \\textit{Unus ex duobus} (AM 754)." if even else ""
     saint_andre["body"] = vigiles_lectiones + var_benedictus + \
         "\\item In MC: lectiones propriæ: Rom \\textbf{10}, 9-18 / Mt \\textbf{4}, 18-22; præfatio II de Apostolis."
